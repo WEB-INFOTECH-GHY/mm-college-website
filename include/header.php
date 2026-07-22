@@ -1,7 +1,7 @@
 <!doctype html>
 <html class="no-js" lang="zxx">
 
-<!-- Mirrored from htmldemo.zcubethemes.com/qeducato/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 19 May 2026 08:00:53 GMT -->
+
 
 <head>
     <meta charset="utf-8">
@@ -166,7 +166,7 @@
                 <div class="flex flex-col md:flex-row items-center gap-2 md:gap-6 text-center md:text-left">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-envelope text-green-300"></i>
-                        <span>info@mmcollege.edu.in</span>
+                        <span> mmcollege.nilbagan@gmail.com</span>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -215,6 +215,7 @@
                     <li><a href="faculty.php" class="hover:text-green-600">Faculty</a></li>
                     <li><a href="gallery.php" class="hover:text-green-600">Gallery</a></li>
                     <li><a href="notice.php" class="hover:text-green-600">Notice</a></li>
+                    <li><a href="achivemet.php" class="hover:text-green-600">Achivement</a></li>
 
                     <li><a href="contact.php" class="hover:text-green-600">Contact</a></li>
                 </ul>

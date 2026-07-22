@@ -306,8 +306,8 @@
                                     line-height:1.7;
                                     font-size:14px;
                                     margin:0;">
-                                    info@mmcollege.com <br>
-                                    admission@mmcollege.com
+                                     mmcollege.nilbagan@gmail.com
+                                    
                                 </p>
 
                             </div>

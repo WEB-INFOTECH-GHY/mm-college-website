@@ -1,9 +1,32 @@
-<!-- NOTICE SECTION START -->
-<?php include 'include/header.php' ?>
+<?php include 'include/header.php'; ?>
 
-<!-- NOTICE BOARD START -->
+<?php
+// ================= API CALL =================
 
-<!-- NOTICE BOARD SECTION -->
+$api_url = "https://api.mmcollegenilbagan.org/api/notices";
+
+$ch = curl_init($api_url);
+
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Remove on production if SSL is valid
+
+$response = curl_exec($ch);
+
+if (curl_errno($ch)) {
+    $notices = [];
+} else {
+    $notices = json_decode($response, true);
+}
+
+curl_close($ch);
+
+if (!is_array($notices)) {
+    $notices = [];
+}
+
+$baseUrl = "https://api.mmcollegenilbagan.org";
+?>
 
 <!-- NOTICE BOARD SECTION -->
 
@@ -63,234 +86,103 @@
 
             </div>
 
-            <!-- SCROLLABLE BODY -->
+            <!-- BODY -->
             <div style="
                 max-height:350px;
                 overflow-y:auto;">
 
-                <!-- ROW -->
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    padding:16px 20px;
-                    border-bottom:1px solid #f1f5f9;
-                    background:#ffffff;">
+                <?php if (!empty($notices)): ?>
+
+                    <?php foreach ($notices as $index => $notice): ?>
+
+                        <?php
+                        // Skip unpublished notices (extra safety)
+                        if (isset($notice['is_published']) && !$notice['is_published']) {
+                            continue;
+                        }
+
+                        $bg = ($index % 2 == 0) ? '#ffffff' : '#fcfcfc';
+
+                        $title = htmlspecialchars($notice['title']);
+
+                        $date = !empty($notice['notice_date'])
+                            ? date('d M Y', strtotime($notice['notice_date']))
+                            : '-';
+
+                        $pdf = !empty($notice['pdf_url'])
+                            ? $baseUrl . $notice['pdf_url']
+                            : '#';
+                        ?>
+
+                        <div style="
+                            display:flex;
+                            align-items:center;
+                            padding:16px 20px;
+                            border-bottom:1px solid #f1f5f9;
+                            background:<?php echo $bg; ?>;">
+
+                            <div style="
+                                width:140px;
+                                color:#64748b;
+                                font-size:14px;">
+                                <?php echo $date; ?>
+                            </div>
+
+                            <div style="
+                                flex:1;
+                                color:#1e293b;
+                                font-size:15px;
+                                font-weight:500;">
+                                <?php echo $title; ?>
+                            </div>
+
+                            <div style="
+                                width:130px;
+                                text-align:center;">
+
+                                <?php if ($pdf != '#'): ?>
+
+                                    <a href="<?php echo $pdf; ?>"
+                                       target="_blank"
+                                       style="
+                                            background:#eff6ff;
+                                            color:#2563eb;
+                                            padding:7px 14px;
+                                            border-radius:5px;
+                                            text-decoration:none;
+                                            font-size:13px;
+                                            font-weight:600;">
+
+                                        Download
+
+                                    </a>
+
+                                <?php else: ?>
+
+                                    <span style="
+                                        color:#94a3b8;
+                                        font-size:13px;">
+                                        No PDF
+                                    </span>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
 
                     <div style="
-                        width:140px;
-                        color:#64748b;
-                        font-size:14px;">
-                        22 May 2026
+                        padding:30px;
+                        text-align:center;
+                        color:#64748b;">
+                        No notices available.
                     </div>
 
-                    <div style="
-                        flex:1;
-                        color:#1e293b;
-                        font-size:15px;
-                        font-weight:500;">
-                        Semester Examination Routine Published
-                    </div>
-
-                    <div style="
-                        width:130px;
-                        text-align:center;">
-
-                        <a href="#"
-                           style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                            padding:7px 14px;
-                            border-radius:5px;
-                            text-decoration:none;
-                            font-size:13px;
-                            font-weight:600;">
-
-                            Download
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- ROW -->
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    padding:16px 20px;
-                    border-bottom:1px solid #f1f5f9;
-                    background:#fcfcfc;">
-
-                    <div style="
-                        width:140px;
-                        color:#64748b;
-                        font-size:14px;">
-                        18 May 2026
-                    </div>
-
-                    <div style="
-                        flex:1;
-                        color:#1e293b;
-                        font-size:15px;
-                        font-weight:500;">
-                        Admission Open For Academic Session 2026
-                    </div>
-
-                    <div style="
-                        width:130px;
-                        text-align:center;">
-
-                        <a href="#"
-                           style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                            padding:7px 14px;
-                            border-radius:5px;
-                            text-decoration:none;
-                            font-size:13px;
-                            font-weight:600;">
-
-                            Download
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- ROW -->
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    padding:16px 20px;
-                    border-bottom:1px solid #f1f5f9;
-                    background:#ffffff;">
-
-                    <div style="
-                        width:140px;
-                        color:#64748b;
-                        font-size:14px;">
-                        14 May 2026
-                    </div>
-
-                    <div style="
-                        flex:1;
-                        color:#1e293b;
-                        font-size:15px;
-                        font-weight:500;">
-                        Scholarship Form Submission Notice
-                    </div>
-
-                    <div style="
-                        width:130px;
-                        text-align:center;">
-
-                        <a href="#"
-                           style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                            padding:7px 14px;
-                            border-radius:5px;
-                            text-decoration:none;
-                            font-size:13px;
-                            font-weight:600;">
-
-                            Download
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- ROW -->
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    padding:16px 20px;
-                    border-bottom:1px solid #f1f5f9;
-                    background:#fcfcfc;">
-
-                    <div style="
-                        width:140px;
-                        color:#64748b;
-                        font-size:14px;">
-                        10 May 2026
-                    </div>
-
-                    <div style="
-                        flex:1;
-                        color:#1e293b;
-                        font-size:15px;
-                        font-weight:500;">
-                        College Will Remain Closed On Public Holiday
-                    </div>
-
-                    <div style="
-                        width:130px;
-                        text-align:center;">
-
-                        <a href="#"
-                           style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                            padding:7px 14px;
-                            border-radius:5px;
-                            text-decoration:none;
-                            font-size:13px;
-                            font-weight:600;">
-
-                            Download
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- EXTRA ROW -->
-                <div style="
-                    display:flex;
-                    align-items:center;
-                    padding:16px 20px;
-                    background:#ffffff;">
-
-                    <div style="
-                        width:140px;
-                        color:#64748b;
-                        font-size:14px;">
-                        05 May 2026
-                    </div>
-
-                    <div style="
-                        flex:1;
-                        color:#1e293b;
-                        font-size:15px;
-                        font-weight:500;">
-                        Internal Assessment Schedule Released
-                    </div>
-
-                    <div style="
-                        width:130px;
-                        text-align:center;">
-
-                        <a href="#"
-                           style="
-                            background:#eff6ff;
-                            color:#2563eb;
-                            padding:7px 14px;
-                            border-radius:5px;
-                            text-decoration:none;
-                            font-size:13px;
-                            font-weight:600;">
-
-                            Download
-
-                        </a>
-
-                    </div>
-
-                </div>
+                <?php endif; ?>
 
             </div>
 
@@ -300,6 +192,4 @@
 
 </section>
 
-<!-- NOTICE BOARD END -->
-
-<?php include 'include/footer.php' ?>
+<?php include 'include/footer.php'; ?>

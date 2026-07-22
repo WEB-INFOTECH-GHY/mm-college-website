@@ -135,7 +135,7 @@
                                 margin:0;">
 
                                 <li style="margin-bottom:14px;">
-                                    <a href="index.html" style="
+                                    <a href="index.php" style="
                                         color:#cbd5e1;
                                         text-decoration:none;
                                         transition:0.3s;">
@@ -144,7 +144,7 @@
                                 </li>
 
                                 <li style="margin-bottom:14px;">
-                                    <a href="about.html" style="
+                                    <a href="about.php" style="
                                         color:#cbd5e1;
                                         text-decoration:none;">
                                         About
@@ -152,7 +152,7 @@
                                 </li>
 
                                 <li style="margin-bottom:14px;">
-                                    <a href="courses.html" style="
+                                    <a href="courses.php" style="
                                         color:#cbd5e1;
                                         text-decoration:none;">
                                         Courses
@@ -160,20 +160,28 @@
                                 </li>
 
                                 <li style="margin-bottom:14px;">
-                                    <a href="contact.html" style="
+                                    <a href="contact.php" style="
                                         color:#cbd5e1;
                                         text-decoration:none;">
                                         Contact Us
                                     </a>
                                 </li>
-
-                                <li>
-                                    <a href="blog.html" style="
+                                <li style="margin-bottom:14px;">
+                                    <a href="https://student.mmcollegenilbagan.org/login" style="
                                         color:#cbd5e1;
                                         text-decoration:none;">
-                                        Blog
+                                        Student login
                                     </a>
                                 </li>
+                                <li style="margin-bottom:14px;">
+                                    <a href="https://admin.mmcollegenilbagan.org/login" style="
+                                        color:#cbd5e1;
+                                        text-decoration:none;">
+                                        Admin Login
+                                    </a>
+                                </li>
+
+                                
 
                             </ul>
 
@@ -277,20 +285,15 @@
                                         color:#cbd5e1;
                                         line-height:1.8;
                                     ">
-                                        <a href="mailto:info@example.com" style="
+                                        <a href="mailto:mmcollege.nilbagan@gmail.com" style="
                                             color:#cbd5e1;
                                             text-decoration:none;
                                         ">
-                                            info@example.com
+                                             mmcollege.nilbagan@gmail.com
                                         </a>
                                         <br>
 
-                                        <a href="mailto:help@example.com" style="
-                                            color:#cbd5e1;
-                                            text-decoration:none;
-                                        ">
-                                            help@example.com
-                                        </a>
+                                        
                                     </span>
 
                                 </li>
@@ -401,5 +404,5 @@
         <script src="js/main.js"></script>
     </body>
 
-<!-- Mirrored from htmldemo.zcubethemes.com/qeducato/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 19 May 2026 08:05:04 GMT -->
+<!-- Mirrored from htmldemo.zcubethemes.com/qeducato/index.php by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 19 May 2026 08:05:04 GMT -->
 </html>

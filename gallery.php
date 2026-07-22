@@ -1,50 +1,53 @@
-<?php include 'include/header.php' ?>
+<?php include 'include/header.php'; ?>
 
-<!-- ================= MODERN GALLERY SECTION ================= -->
 <?php
-
 // ================= API CALL =================
 
-$api_url = "http://127.0.0.1:8000/api/gallery";
+$api_url = "https://api.mmcollegenilbagan.org/api/galleries";
 
-$ch = curl_init();
+$ch = curl_init($api_url);
 
-curl_setopt($ch, CURLOPT_URL, $api_url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Remove this on production if SSL is valid
 
 $response = curl_exec($ch);
 
+if (curl_errno($ch)) {
+    $gallery = [];
+} else {
+    $gallery = json_decode($response, true);
+}
+
 curl_close($ch);
 
-// CONVERT JSON
-$gallery = json_decode($response, true);
-
-// FALLBACK
-if(!$gallery){
+if (!is_array($gallery)) {
     $gallery = [];
 }
 
+// Base URL for images
+$imageBase = "https://api.mmcollegenilbagan.org";
 ?>
 
+<!-- ================= MODERN GALLERY SECTION ================= -->
 
 <section style="
     background:#ffffff;
     padding:60px 0;
-    ">
+">
 
     <div class="container">
 
         <!-- SECTION TITLE -->
         <div class="text-center mb-5">
 
-                                    <h5 style="
+            <h5 style="
                 color:#2563eb;
                 font-weight:700;
                 letter-spacing:2px;
                 margin-bottom:15px;">
                 CAMPUS GALLERY
             </h5>
-
 
             <h2 style="
                 font-size:42px;
@@ -73,105 +76,115 @@ if(!$gallery){
 
         <div class="row">
 
-            <?php for($i = 1; $i <= 8; $i++): ?>
+            <?php if (!empty($gallery)): ?>
 
-                <!-- CARD -->
-                <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <?php foreach ($gallery as $item): ?>
 
-                    <div style="
-                        background:#fff;
-                        border-radius:30px;
-                        overflow:hidden;
-                        box-shadow:0 15px 40px rgba(0,0,0,0.08);
-                        transition:0.4s;
-                        height:100%;
-                    "
+                    <?php
+                    $image = $imageBase . $item['image_url'];
+                    $title = htmlspecialchars($item['title']);
+                    $date = date('d M Y', strtotime($item['created_at']));
+                    ?>
 
-                    onmouseover="
-                        this.style.transform='translateY(-10px)';
-                        this.style.boxShadow='0 25px 50px rgba(0,0,0,0.12)';
-                    "
+                    <!-- CARD -->
+                    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
 
-                    onmouseout="
-                        this.style.transform='translateY(0px)';
-                        this.style.boxShadow='0 15px 40px rgba(0,0,0,0.08)';
-                    "
-                    >
-
-                        <!-- IMAGE -->
                         <div style="
-                            position:relative;
+                            background:#fff;
+                            border-radius:30px;
                             overflow:hidden;
-                        ">
+                            box-shadow:0 15px 40px rgba(0,0,0,0.08);
+                            transition:0.4s;
+                            height:100%;
+                        "
 
-                            <img 
-                                src="images/img/classroom.jpeg"
-                                alt="gallery"
-                                style="
-                                    width:100%;
-                                    height:320px;
-                                    object-fit:cover;
-                                    transition:0.5s;
-                                "
-                            >
+                        onmouseover="
+                            this.style.transform='translateY(-10px)';
+                            this.style.boxShadow='0 25px 50px rgba(0,0,0,0.12)';
+                        "
 
-                            <!-- OVERLAY -->
+                        onmouseout="
+                            this.style.transform='translateY(0px)';
+                            this.style.boxShadow='0 15px 40px rgba(0,0,0,0.08)';
+                        "
+                        >
+
+                            <!-- IMAGE -->
                             <div style="
-                                position:absolute;
-                                inset:0;
-                                background:linear-gradient(
-                                    to top,
-                                    rgba(15,23,42,0.85),
-                                    rgba(15,23,42,0.1)
-                                );
-                            "></div>
-
-                            <!-- CATEGORY -->
-                            <div style="
-                                position:absolute;
-                                top:20px;
-                                left:20px;
-                                z-index:2;
+                                position:relative;
+                                overflow:hidden;
                             ">
 
-                                <span style="
-                                    background:#2563eb;
-                                    color:white;
-                                    padding:8px 16px;
-                                    border-radius:50px;
-                                    font-size:13px;
-                                    font-weight:600;
+                                <img
+                                    src="<?php echo $image; ?>"
+                                    alt="<?php echo $title; ?>"
+                                    style="
+                                        width:100%;
+                                        height:320px;
+                                        object-fit:cover;
+                                        transition:0.5s;
+                                    "
+                                >
+
+                                <!-- OVERLAY -->
+                                <div style="
+                                    position:absolute;
+                                    inset:0;
+                                    background:linear-gradient(
+                                        to top,
+                                        rgba(15,23,42,0.85),
+                                        rgba(15,23,42,0.1)
+                                    );
+                                "></div>
+
+                                <!-- CATEGORY -->
+                                <div style="
+                                    position:absolute;
+                                    top:20px;
+                                    left:20px;
+                                    z-index:2;
                                 ">
-                                    Campus Life
-                                </span>
 
-                            </div>
+                                    <span style="
+                                        background:#2563eb;
+                                        color:white;
+                                        padding:8px 16px;
+                                        border-radius:50px;
+                                        font-size:13px;
+                                        font-weight:600;
+                                    ">
+                                        Campus Life
+                                    </span>
 
-                            <!-- TITLE -->
-                            <div style="
-                                position:absolute;
-                                bottom:25px;
-                                left:25px;
-                                right:25px;
-                                z-index:2;
-                            ">
+                                </div>
 
-                                <h4 style="
-                                    color:white;
-                                    font-size:24px;
-                                    font-weight:700;
-                                    margin-bottom:10px;
-                                    line-height:1.4;">
-                                    College Event & Activities
-                                </h4>
-
-                                <p style="
-                                    color:rgba(255,255,255,0.8);
-                                    margin:0;
-                                    font-size:14px;
+                                <!-- TITLE -->
+                                <div style="
+                                    position:absolute;
+                                    bottom:25px;
+                                    left:25px;
+                                    right:25px;
+                                    z-index:2;
                                 ">
-                                    M.M College Campus Gallery
-                                </p>
+
+                                    <h4 style="
+                                        color:white;
+                                        font-size:24px;
+                                        font-weight:700;
+                                        margin-bottom:10px;
+                                        line-height:1.4;">
+                                        <?php echo $title; ?>
+                                    </h4>
+
+                                    <p style="
+                                        color:rgba(255,255,255,0.8);
+                                        margin:0;
+                                        font-size:14px;
+                                    ">
+                                        Uploaded on <?php echo $date; ?>
+                                    </p>
+
+                                </div>
 
                             </div>
 
@@ -179,9 +192,17 @@ if(!$gallery){
 
                     </div>
 
+                <?php endforeach; ?>
+
+            <?php else: ?>
+
+                <div class="col-12 text-center">
+                    <div class="alert alert-warning">
+                        No gallery images available.
+                    </div>
                 </div>
 
-            <?php endfor; ?>
+            <?php endif; ?>
 
         </div>
 
@@ -189,4 +210,4 @@ if(!$gallery){
 
 </section>
 
-<?php include 'include/footer.php' ?>
+<?php include 'include/footer.php'; ?>
